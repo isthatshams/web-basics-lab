@@ -17,6 +17,19 @@ const server = http.createServer((req, res) => {
     res.setHeader("Content-Type", "application/json")
     res.end(JSON.stringify(notes))
   }
+  else if (req.method == "GET" && req.url.startsWith("/notes/")) {
+    const id = Number(req.url.split("/")[2]);
+    const result = notes.find(n => n.id === id);
+    if (!result) {
+      res.statusCode = 404;
+      res.setHeader("Content-Type", "application/json")
+      res.end(JSON.stringify("Api not found"))
+      return;
+    }
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "application/json")
+    res.end(JSON.stringify(result))
+  }
   else {
     res.statusCode = 404;
     res.setHeader("Content-Type", "application/json")
